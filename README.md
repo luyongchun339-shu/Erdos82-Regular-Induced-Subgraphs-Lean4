@@ -33,3 +33,37 @@ Each such sequence has $\exp(\Omega_{C,A}(t^2))$ pairwise non-isomorphic realisa
 3. [Section 10](./regular-induced.tex#L2666) shows how the construction achieves the prescribed degrees on exactly $t$ vertices. On a first reading, consult Sections 4–9 as needed.
 4. [Section 11](./regular-induced.tex#L2766) gives the quantitative bounds that lead to the iterated logarithm in Theorem 1.1.
 
+
+## Further consequences of the method
+
+Our method also gives the following refinements. We state them separately here because the extra parameter choices and technical estimates would lengthen the paper and make the main argument harder to follow.
+
+### Avoiding prescribed pairs
+
+Fix $0<\varepsilon<1$. The interval $I$ in [Theorem 1.2](./regular-induced.tex#L135-L143) can be chosen so that the theorem still holds if we subsequently forbid up to $n^{2-\varepsilon}$ unordered pairs of vertices. These pairs need not be edges. For every permitted choice of the deletion set, degree sequence and family of graphs, at least $\exp(-\eta t^2)\binom{n}{t}$ realisations satisfy all the original requirements and contain no forbidden pair. The constant $\gamma$ and the thresholds may also depend on $\varepsilon$.
+
+### Regular induced subgraphs with small pairwise intersections
+
+Let $N_t$ be the least $N$ such that every $N$-vertex graph has a regular induced subgraph of order exactly $t$. If $t\to\infty$ and $N_t=n^{o(1)}$, then in every $n$-vertex graph one can choose an integer $d$ and at least $n^{2-o(1)}$ sets of $t$ vertices such that each set induces a $d$-regular graph and any two sets meet in at most one vertex. The induced graphs may be isomorphic. This conclusion holds throughout the wider range below.
+
+### A wider range and more realisations
+
+Write $\ell_r(t)=\log^{\circ r}t$ and let $j$ be the tower height in [Lemma 3.1](./regular-induced.tex#L415-L422). The [proof of Theorem 1.4](./regular-induced.tex#L495-L508) takes $h=j+2$. Set $K=\ell_{j+1}(t)$ and fix $1/2<\beta<1$. For all sufficiently large $t$, the dichotomy in [Theorem 1.4](./regular-induced.tex#L195-L206), including its conclusion for $C$-Ramsey graphs, holds with
+
+$$
+n\ge \exp(t/K), \qquad M=\exp(-\beta t^2/K)\binom{n}{t}, \qquad g=1/\log t.
+$$
+
+Writing $L=\ell_{j+2}(t)$, we have $K=e^L$. Thus the bound on $t/\log n$ increases from $L$ to $e^L$, and the exponent in the counting bound improves from $-t^2/L^2$ to $-\beta t^2/e^L$.
+
+In either alternative, the same lower bound $M$ holds if we also forbid up to $n^2\exp(-\beta t/K)$ pairs. We first fix the type of homogeneous set (clique or independent set) or the degree interval, and then allow the forbidden pairs to be chosen arbitrarily.
+
+### A sharper bound for prescribed orders
+
+Applying Lemma 3.1 directly gives
+
+$$
+\log N_t \le \left(\frac{1}{2}+o(1)\right)\frac{t}{\ell_j(t)}.
+$$
+
+Thus [Theorem 1.1](./regular-induced.tex#L88-L98) holds with $h=j$, saving two iterations of the logarithm compared with the proof via Theorem 1.4.
