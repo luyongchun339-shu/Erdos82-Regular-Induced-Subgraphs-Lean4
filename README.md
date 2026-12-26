@@ -11,7 +11,7 @@ We prove a stronger statement in which **the order can be prescribed**.
 [Theorem 1.1](./regular-induced-ramsey-intro.tex#L88-L98) shows that every sufficiently large $n$-vertex graph contains a regular induced subgraph on exactly $t$ vertices for every integer
 
 $$
-1 \le t \le c\log n\,\log^{\circ h}(\log n).
+1 \le t \le c\log n \log^{\circ h}(\log n).
 $$
 
 Here $c>0$ and the integer $h\ge 1$ are absolute constants, and $\log^{\circ h}$ denotes the $h$-fold iterated natural logarithm. The common degree may depend on the graph and on $t$.
