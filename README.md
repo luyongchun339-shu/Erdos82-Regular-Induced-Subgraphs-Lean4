@@ -33,10 +33,3 @@ Each such sequence has $\exp(\Omega_{C,A}(t^2))$ pairwise non-isomorphic realisa
 3. [Section 10](./regular-induced-ramsey-intro.tex#L2666) shows how the construction achieves the prescribed degrees on exactly $t$ vertices. On a first reading, consult Sections 4–9 as needed.
 4. [Section 11](./regular-induced-ramsey-intro.tex#L2766) gives the quantitative bounds that lead to the iterated logarithm in Theorem 1.1.
 
-## Building the manuscript
-
-The source includes the bibliography and the TikZ figure. With a TeX distribution that includes `latexmk` and `pdfLaTeX`, run the following command from the repository root.
-
-```sh
-latexmk -pdf regular-induced-ramsey-intro.tex
-```
