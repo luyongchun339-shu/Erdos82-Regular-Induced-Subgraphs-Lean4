@@ -1,0 +1,567 @@
+10:41:21 1 PFR.Mathlib.MeasureTheory.Constructions.Pi
+10:41:41 2 PFR.ForMathlib.FiniteRange.Defs
+10:41:43 3 PFR.Mathlib.Probability.Independence.Kernel.IndepFun
+10:42:02 4 PFR.ForMathlib.FiniteRange.ConditionalProbability
+10:42:06 5 PFR.Mathlib.Probability.Independence.Basic
+10:42:08 6 PFR.ForMathlib.Pair
+10:42:25 7 PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+10:42:32 8 PFR.Mathlib.Probability.IdentDistrib
+10:42:42 9 PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+10:42:58 10 PFR.ForMathlib.ConditionalIndependence
+10:43:11 11 PFR.Mathlib.Probability.Kernel.Disintegration
+10:43:12 12 PFR.Mathlib.MeasureTheory.MeasurableSpace.Constructions
+10:43:30 13 PFR.Mathlib.MeasureTheory.Measure.Dirac.Def
+10:43:34 14 PFR.Mathlib.Probability.Kernel.Composition.Comp
+10:43:47 15 PFR.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+10:43:51 16 PFR.Mathlib.MeasureTheory.Measure.Prod
+10:43:56 17 PFR.Mathlib.Data.Set.Basic
+10:44:06 18 PFR.Mathlib.Data.Set.Insert
+10:44:10 19 PFR.Mathlib.MeasureTheory.Measure.Real
+10:44:21 20 PFR.Mathlib.Data.Set.Card
+10:44:28 21 PFR.Mathlib.Probability.ConditionalProbability
+10:44:38 22 PFR.Mathlib.Probability.UniformOn
+10:44:49 23 PFR.ForMathlib.FiniteRange.IdentDistrib
+10:45:09 24 PFR.ForMathlib.Entropy.Measure
+10:45:15 25 PFR.ForMathlib.Uniform
+10:45:34 26 PFR.ForMathlib.Entropy.Kernel.Basic
+10:45:35 27 PFR.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+10:45:56 28 PFR.ForMathlib.Entropy.Kernel.MutualInfo
+10:45:57 29 PFR.ForMathlib.FourVariables
+10:46:19 30 PFR.ForMathlib.Entropy.Kernel.Group
+10:46:25 31 PFR.ForMathlib.Entropy.Basic
+10:46:39 32 PFR.ForMathlib.Entropy.Kernel.RuzsaDist
+10:46:44 33 PFR.ForMathlib.Entropy.Group
+10:46:58 34 PFR.Tactic.RPowSimp
+10:47:11 35 PFR.Mathlib.Data.ZMod.Basic
+10:47:17 36 PFR.ForMathlib.Entropy.RuzsaDist
+10:47:23 37 PFR.Mathlib.Order.Interval.Finset.Defs
+10:47:37 38 PFR.TauFunctional
+10:47:43 39 PFR.HundredPercent
+10:47:55 40 PFR.Mathlib.Algebra.BigOperators.Fin
+10:47:57 41 PFR.Fibring
+10:48:07 42 PFR.Mathlib.Data.Fin.Basic
+10:48:22 43 PFR.FirstEstimate
+10:48:24 44 PFR.Mathlib.MeasureTheory.Group.Arithmetic
+10:48:36 45 PFR.Mathlib.Order.Interval.Finset.Fin
+10:48:46 46 PFR.SecondEstimate
+10:49:22 47 PFR.Endgame
+10:49:43 48 PFR.EntropyPFR
+10:49:51 49 PFR.MoreRuzsaDist
+10:50:11 50 PFR.Main
+10:50:15 51 PFR.MultiTauFunctional
+10:51:03 52 PFR.BoundingMutual
+10:51:51 53 PFR.TorsionEndgame
+Verified all upstream modules.
+
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Erdos82.lean SHA256 2EC851C8AAD02741AB5547C8EEFD92F86D5542FFBEFE3BDD5FE4127FED137357
+Erdos82PFR.lean SHA256 C825EBA9389E2669FC5B88DB1525775E1F601F4146A0679DAAC6673B3DB0E0D2
+PFR-hashes.txt SHA256 021DF8D9784A1DDBC6E2CF1E8A3F462725D314B199036C26C6DBB27E63AB9402
+def Erdos82.RegularOn : {V : Type} → SimpleGraph V → Finset V → ℕ → Prop :=
+fun {V} G S d => ∀ (v : ↥S), (SimpleGraph.induce (↑S) G).degree v = d
+def Erdos82.HasOrder : {V : Type} → SimpleGraph V → ℕ → Prop :=
+fun {V} G t => ∃ S d, S.card = t ∧ Erdos82.RegularOn G S d
+def Erdos82.RamseyGraph : {n : ℕ} → SimpleGraph (Fin n) → ℝ → Prop :=
+fun {n} G C => ∀ (S : Finset (Fin n)), Erdos82.Homogeneous G S → ↑S.card < C * Real.log ↑n
+def Erdos82.Realises : {V : Type} → {t : ℕ} → SimpleGraph V → Finset V → (Fin t → ℕ) → Prop :=
+fun {V} {t} G S ds => ∃ e, ∀ (i : Fin t), (SimpleGraph.induce (↑S) G).degree (e i) = ds i
+def Erdos82.Far : {V : Type} → {t : ℕ} → SimpleGraph V → Finset V → SimpleGraph (Fin t) → ℝ → Prop :=
+fun {V} {t} G S F r =>
+  ∀ (e : Fin t ≃ ↥S),
+    let H := SimpleGraph.comap (fun i => ↑(e i)) G;
+    r ≤ ↑(H.edgeFinset \ F.edgeFinset ∪ F.edgeFinset \ H.edgeFinset).card
+def Erdos82.Band : ℝ → ℕ → ℕ → ℕ → Prop :=
+fun g t a b => a ≤ b ∧ g * ↑t ≤ ↑a ∧ ↑b ≤ (1 - g) * ↑t ∧ g * ↑t ≤ ↑b + 1 - ↑a
+def Erdos82.AvoidAt : {V : Type} → SimpleGraph V → ℕ → ℝ → Prop :=
+fun {V} G t g =>
+  ∃ a b,
+    Erdos82.Band g t a b ∧
+      ∀ (ds : Fin t → ℕ),
+        (∀ (i : Fin t), a ≤ ds i ∧ ds i ≤ b) →
+          Even (∑ i, ds i) →
+            ∀ (fam : Finset (SimpleGraph (Fin t))),
+              ↑fam.card ≤ Real.exp (g * ↑t ^ 2) →
+                ∃ S, S.card = t ∧ Erdos82.Realises G S ds ∧ ∀ F ∈ fam, Erdos82.Far G S F (g * ↑t ^ 2)
+def Erdos82.AvoidWindow : ℝ → ℝ → ℝ → ℕ → Prop :=
+fun C A g n₀ =>
+  ∀ (n : ℕ),
+    n₀ ≤ n →
+      ∀ (G : SimpleGraph (Fin n)),
+        Erdos82.RamseyGraph G C → ∀ (t : ℕ), Real.log ↑n ≤ ↑t → ↑t ≤ A * Real.log ↑n → Erdos82.AvoidAt G t g
+def Erdos82.FixedAvoid : Prop :=
+∀ (C A : ℝ), 1 ≤ C → 1 ≤ A → ∃ g n₀, 0 < g ∧ g ≤ 1 / 4 ∧ Erdos82.AvoidWindow C A g n₀
+def Erdos82.QuantitativeAvoid : Prop :=
+∃ j,
+  1 ≤ j ∧
+    ∀ᶠ (a : ℕ) in Filter.atTop,
+      ∃ g n₀,
+        0 < g ∧
+          g ≤ 1 / 4 ∧ ↑n₀ ≤ Erdos82.tower j ↑a ∧ 1 / g ≤ Erdos82.tower j ↑a ∧ Erdos82.AvoidWindow (2 * ↑a) (2 * ↑a) g n₀
+def Erdos82.ManyLists : {n : ℕ} → SimpleGraph (Fin n) → ℕ → ℝ → ℝ → Prop :=
+fun {n} G t g M =>
+  ∃ a b,
+    Erdos82.Band g t a b ∧
+      ∀ (Z : Finset (Fin n)),
+        ↑Z.card ≤ g * ↑n →
+          ∀ (ds : Fin t → ℕ),
+            (∀ (i : Fin t), a ≤ ds i ∧ ds i ≤ b) →
+              Even (∑ i, ds i) →
+                ∀ (fam : Finset (SimpleGraph (Fin t))),
+                  ↑fam.card ≤ Real.exp (g * ↑t ^ 2) →
+                    M ≤
+                      ↑(Erdos82.candidates Z t fun S =>
+                            Erdos82.Realises G S ds ∧ ∀ F ∈ fam, Erdos82.Far G S F (g * ↑t ^ 2)).card
+def Erdos82.MainEstimate : (ℕ → ℕ) → ℕ → Prop :=
+fun N h =>
+  ((fun t => Real.log ↑(N t)) =O[Filter.atTop] fun t => ↑t / Erdos82.iterLog h ↑t) ∧
+    (fun t => Real.log ↑(N t)) =o[Filter.atTop] fun t => ↑t
+def Erdos82.MainTheorem : Prop :=
+∃ h, 1 ≤ h ∧ Erdos82.MainEstimate Erdos82.Nt h
+def Erdos82.AllPrescribed : Prop :=
+∃ h,
+  1 ≤ h ∧
+    ∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (t : ℕ),
+            1 ≤ t →
+              ↑t ≤ c * Real.log ↑n * Erdos82.iterLog h (Real.log ↑n) → ∀ (G : SimpleGraph (Fin n)), Erdos82.HasOrder G t
+def Erdos82.RamseyLists : Prop :=
+∀ (C A η : ℝ),
+  1 ≤ C →
+    1 ≤ A →
+      0 < η →
+        η < 1 →
+          ∃ g t₀ n₀,
+            0 < g ∧
+              ∀ (n : ℕ),
+                n₀ ≤ n →
+                  ∀ (G : SimpleGraph (Fin n)),
+                    Erdos82.RamseyGraph G C →
+                      ∀ (t : ℕ),
+                        t₀ ≤ t → ↑t ≤ A * Real.log ↑n → Erdos82.ManyLists G t g (Real.exp (-η * ↑t ^ 2) * ↑(n.choose t))
+def Erdos82.SizesAt : {n : ℕ} → SimpleGraph (Fin n) → ℕ → ℝ → Prop :=
+fun {n} G t g =>
+  ∃ a b,
+    Erdos82.Band g t a b ∧
+      (∀ (d : ℕ), a ≤ d → d ≤ b → Even (t * d) → ∃ S, S.card = t ∧ Erdos82.RegularOn G S d) ∧
+        ∃ c f,
+          g / 4 * ↑t ^ 2 ≤ ↑(Finset.Icc c f).card ∧
+            ∀ (e : ℕ),
+              c ≤ e →
+                e ≤ f →
+                  ∃ S,
+                    S.card = t ∧
+                      (SimpleGraph.induce (↑S) G).edgeFinset.card = e ∧
+                        ∀ (v w : ↥S), (SimpleGraph.induce (↑S) G).degree v ≤ (SimpleGraph.induce (↑S) G).degree w + 1
+def Erdos82.CorollarySizes : Prop :=
+∀ (C A : ℝ),
+  1 ≤ C →
+    1 ≤ A →
+      ∃ g t₀ n₀,
+        0 < g ∧
+          ∀ (n : ℕ),
+            n₀ ≤ n →
+              ∀ (G : SimpleGraph (Fin n)),
+                Erdos82.RamseyGraph G C → ∀ (t : ℕ), t₀ ≤ t → ↑t ≤ A * Real.log ↑n → Erdos82.SizesAt G t g
+def Erdos82.FullUniform : Prop :=
+∃ h,
+  1 ≤ h ∧
+    (∀ᶠ (t : ℕ) in Filter.atTop,
+        ∀ (n : ℕ),
+          Real.exp (↑t / Erdos82.iterLog h ↑t) ≤ ↑n →
+            ∀ (G : SimpleGraph (Fin n)),
+              Erdos82.ManyHomogeneous G t (1 / Real.log ↑t) (Erdos82.targetCount h n t) ∨
+                Erdos82.ManyLists G t (1 / Real.log ↑t) (Erdos82.targetCount h n t)) ∧
+      Erdos82.UniformRamseyAt h
+def Erdos82.ErdosQuestion : Prop :=
+∀ (C : ℝ),
+  0 < C → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (G : SimpleGraph (Fin n)), ∃ k, C * Real.log ↑n ≤ ↑k ∧ Erdos82.HasOrder G k
+def Erdos82.Rows.Hulls.Menus.Success : {V Ω H : Type} →
+  [inst : Fintype V] →
+    [Fintype H] →
+      [DecidableEq H] →
+        {tail : ℕ} →
+          {b : H → ℕ} →
+            (Ω → V) →
+              SimpleGraph V →
+                ((g : H) → (Fin (b g) → Ω) → Finset (Erdos82.Rows.Groups.TupleLaws V)) →
+                  (Erdos82.Feedback.Index b tail → Ω) → Finset V → ℕ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {V Ω H} [Fintype V] [Fintype H] [DecidableEq H] {tail} {b} v G L z U B ξ e K C =>
+  ∀ (F : (g : H) → Finset (Fin (b g))) (ν : (g : H) → Erdos82.Cut.Law (Fin (Erdos82.Rows.Groups.width (F g)) → V))
+    (W : Finset V) (p : ℝ) (t : Erdos82.Feedback.Index b tail → ℤ),
+    (∀ (g : H), ⟨Erdos82.Rows.Groups.width (F g), ν g⟩ ∈ L g (Erdos82.Rows.Groups.block z g)) →
+      (∀ (g : H), 0 < Erdos82.Rows.Groups.width (F g) ∧ Erdos82.Rows.Groups.width (F g) ≤ b g) →
+        (∀ (g : H), Erdos82.Rows.On U (ν g).wt) →
+          (∀ (g : H), Erdos82.Rows.Groups.Spread (ν g) U.card ξ) →
+            (∀ (g : H) (Y : Fin (Erdos82.Rows.Groups.width (F g)) → V), 0 < (ν g).wt Y → Function.Injective Y) →
+              (∀ i ∈ Erdos82.Feedback.frozen F tail, v (z i) ∈ U) →
+                Set.InjOn (v ∘ z) ↑(Erdos82.Feedback.frozen F tail) →
+                  (∀ i ∈ Erdos82.Feedback.frozen F tail, v (z i) ∉ W) →
+                    ↑W.card ≤ K * Real.log ↑U.card →
+                      Erdos82.Feedback.Room F tail B e p →
+                        (∀ (i : Erdos82.Feedback.Index b tail),
+                            |↑(t i) - p * (↑(Fintype.card (Erdos82.Feedback.Index b tail)) - 1)| ≤
+                              e * ↑(Fintype.card (Erdos82.Feedback.Index b tail)) / 100) →
+                          ∃ Y,
+                            (∀ (i : Erdos82.Feedback.Index b tail), Erdos82.Feedback.gather F (v ∘ z) Y i ∉ W) ∧
+                              (∀ (g : H), 0 < (ν g).wt (Y g)) ∧
+                                Function.Injective (Erdos82.Feedback.gather F (v ∘ z) Y) ∧
+                                  ∀ (i : Erdos82.Feedback.Index b tail),
+                                    |t i -
+                                          ∑ j,
+                                            Erdos82.Assembly.adjacency G (Erdos82.Feedback.gather F (v ∘ z) Y i)
+                                              (Erdos82.Feedback.gather F (v ∘ z) Y j)| ≤
+                                      ⌈C + 2 * ↑B + 3⌉
+structure Erdos82.Feedback.Room {H : Type} [Fintype H] [DecidableEq H] {b : H → ℕ} (F : (g : H) → Finset (Fin (b g)))
+  (tail B : ℕ) (ε p : ℝ) : Prop
+number of parameters: 9
+fields:
+  Erdos82.Feedback.Room.positive : 0 ≤ ε
+  Erdos82.Feedback.Room.lo : 10 * ε ≤ p
+  Erdos82.Feedback.Room.hi : p ≤ 1 - 10 * ε
+  Erdos82.Feedback.Room.length : 0 < B
+  Erdos82.Feedback.Room.short : ∀ (g : H), b g ≤ B
+  Erdos82.Feedback.Room.free : 4 ≤ (Erdos82.Feedback.frozen F tail)ᶜ.card
+  Erdos82.Feedback.Room.few : (Erdos82.Feedback.frozen F tail).card ≤ (Erdos82.Feedback.frozen F tail)ᶜ.card
+  Erdos82.Feedback.Room.small : 50 * ↑(Erdos82.Feedback.frozen F tail).card ≤
+      ε * ↑(Fintype.card (Erdos82.Feedback.Index b tail))
+constructor:
+  Erdos82.Feedback.Room.mk {H : Type} [Fintype H] [DecidableEq H] {b : H → ℕ} {F : (g : H) → Finset (Fin (b g))}
+    {tail B : ℕ} {ε p : ℝ} (positive : 0 ≤ ε) (lo : 10 * ε ≤ p) (hi : p ≤ 1 - 10 * ε) (length : 0 < B)
+    (short : ∀ (g : H), b g ≤ B) (free : 4 ≤ (Erdos82.Feedback.frozen F tail)ᶜ.card)
+    (few : (Erdos82.Feedback.frozen F tail).card ≤ (Erdos82.Feedback.frozen F tail)ᶜ.card)
+    (small : 50 * ↑(Erdos82.Feedback.frozen F tail).card ≤ ε * ↑(Fintype.card (Erdos82.Feedback.Index b tail))) :
+    Erdos82.Feedback.Room F tail B ε p
+Erdos82.Rows.row_lemma {V : Type} [Fintype V] {G : SimpleGraph V} {U : Finset V} {B τ l δ : ℝ} {Q b u : ℕ} (hq : 3 ≤ Q)
+  (hm : Erdos82.Exposure.Mixed G U (Erdos82.Exposure.cutoff U.card δ) (4 * l)) (hd : 0 < δ) (hd' : δ ≤ 1) (hl : 0 < l)
+  (hu : l ≤ 1 / 40) (ht : 0 < τ) (ht' : τ ≤ 1) (hB : 0 ≤ B)
+  (hb : Erdos82.Rows.rowLength (Erdos82.Rows.torsionCost Q) B δ τ ≤ b)
+  (hn : Erdos82.Rows.rowFloor Q b (Erdos82.Rows.torsionCost Q) B δ τ l ≤ U.card) (hu₀ : b ≤ 2 * u) (hu₁ : u ≤ b)
+  (μ : Erdos82.Cut.Law (Fin u → V)) (hs : Erdos82.Rows.On U μ.wt)
+  (ha : ∀ (Y : Fin u → V), μ.wt Y ≤ Erdos82.Rows.atomLimit B b u U.card) :
+  have c := Erdos82.Rows.rowThreshold Q b (Erdos82.Rows.torsionCost Q) B δ l;
+  0 < c ∧ ↑{x ∈ U | ¬Erdos82.Rows.RowGood G μ x c τ Q}.card ≤ Real.exp ((1 - δ / 64) * Real.log ↑U.card)
+Erdos82.Rows.Groups.core_lemma {Ω V M I S H : Type} [Fintype Ω] [Fintype M] [Fintype I] [DecidableEq I] [Fintype V]
+  [Fintype H] (μ : Erdos82.Cut.Law Ω) (v : Ω → V) (mark : Ω → M) {G : SimpleGraph V} {U : Finset V}
+  (R : Erdos82.Rows.Groups.Survey I V S) (ν : I → Erdos82.Cut.Law V) {b Q : H → ℕ} {B ξ η γ c τ ρ δ l : ℝ}
+  (hq : ∀ (g : H), 3 ≤ Q g) (hm : Erdos82.Exposure.Mixed G U (Erdos82.Exposure.cutoff U.card δ) (4 * l)) (hd : 0 < δ)
+  (hd' : δ ≤ 1) (hl : 0 < l) (hu : l ≤ 1 / 40) (ht : 0 < τ) (ht' : τ ≤ 1) (hB : 0 ≤ B)
+  (hb : ∀ (g : H), Erdos82.Rows.rowLength (Erdos82.Rows.torsionCost (Q g)) (B + 4) δ τ ≤ b g)
+  (hn : ∀ (g : H), Erdos82.Rows.rowFloor (Q g) (b g) (Erdos82.Rows.torsionCost (Q g)) (B + 4) δ τ l ≤ U.card)
+  (hc : ∀ (g : H), c ≤ Erdos82.Rows.rowThreshold (Q g) (b g) (Erdos82.Rows.torsionCost (Q g)) (B + 4) δ l)
+  (hv : ∀ (i : I) (x : V), 0 < (ν i).wt x → x ∈ U)
+  (ha : ∀ (i : I) (x : V), (ν i).wt x ≤ Erdos82.Rows.Groups.rate U.card η)
+  (hs : ∀ (g : H), Erdos82.Rows.Groups.Setup μ v (b g) U.card B η ξ ρ γ) (hs' : ∀ (t : Ω), 0 < μ.wt t → v t ∈ U)
+  (he : η ≤ δ / 64 / 10) (hcount : ∀ (g : H), R.count (b g) ≤ Real.exp (δ / 64 / 8 * Real.log ↑U.card))
+  (hgroups : ↑(Fintype.card H) ≤ Real.exp (δ / 64 / 12 * Real.log ↑U.card)) :
+  (Erdos82.Rows.probability (Erdos82.Bias.independent ν) fun X =>
+      ∃ g,
+        Erdos82.Rows.Groups.excessive μ v mark G R (b g) U.card (Q g) B ξ γ c τ
+          (Erdos82.Rows.Groups.retain U.card (δ / 64 / 3)) X) ≤
+    Erdos82.Rows.Groups.retain U.card (δ / 64 / 3)
+'torsion_PFR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.torsion_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.row_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Groups.core_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.bounded_torsion_cover {Q : ℕ} (hQ : 2 ≤ Q) {G : Type} [AddCommGroup G] (hG : ∀ (x : G), Q • x = 0)
+  (A : Set G) (K : ℝ) (hf : A.Finite) (ha : A.Nonempty) (hd : ↑(Nat.card ↑(A + A)) ≤ K * ↑A.ncard) :
+  ∃ H c, (↑H).Finite ∧ c.Finite ∧ ↑(Nat.card ↑c) ≤ (2 * K) ^ (257 * Q ^ 3) ∧ (↑H).ncard ≤ A.ncard ∧ A ⊆ c + ↑H
+Erdos82.Rows.energy_lemma {G : Type} [Fintype G] [AddCommGroup G] [DecidableEq G] {Q : ℕ} {R : ℝ} (A : Finset G)
+  (hq : 3 ≤ Q) (ht : ∀ (x : G), Q • x = 0) (ha : 0 < A.card) (hr : 1 ≤ R)
+  (he : ↑A.card ^ 3 / R ≤ ∑ d, ↑{z ∈ A ×ˢ A | z.1 - z.2 = d}.card ^ 2) :
+  ∃ H z,
+    Nat.card ↥H ≤ A.card ∧
+      ↑A.card / (2 * R) ^ (30000000 * Q ^ 3) ≤ ↑(Erdos82.Rows.fibreCount A H z) ∧
+        ↑(Nat.card ↥H) / (2 * R) ^ (30000000 * Q ^ 3) ≤ ↑(Erdos82.Rows.fibreCount A H z)
+'Erdos82.Rows.bounded_torsion_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.energy_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.uniform_rows : Erdos82.Exposure.UniformRows
+'Erdos82.uniform_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.construction : Erdos82.Exposure.Construction
+'Erdos82.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.lemma31 : Erdos82.FixedAvoid ∧ Erdos82.QuantitativeAvoid
+'Erdos82.lemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.fixed_avoidance : Erdos82.FixedAvoid
+'Erdos82.fixed_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.quantitative_avoidance : Erdos82.QuantitativeAvoid
+'Erdos82.quantitative_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.paper :
+  Erdos82.MainTheorem ∧
+    Erdos82.AllPrescribed ∧ Erdos82.RamseyLists ∧ Erdos82.CorollarySizes ∧ Erdos82.FullUniform ∧ Erdos82.ErdosQuestion
+'Erdos82.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.main_theorem : Erdos82.MainTheorem
+'Erdos82.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.all_prescribed : Erdos82.AllPrescribed
+'Erdos82.all_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.ramsey_lists : Erdos82.RamseyLists
+'Erdos82.ramsey_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.corollary_sizes : Erdos82.CorollarySizes
+'Erdos82.corollary_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.full_uniform : Erdos82.FullUniform
+'Erdos82.full_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.sharp_bound : Erdos82.SharpBound
+'Erdos82.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.subexponential : Erdos82.Subexponential
+'Erdos82.subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.erdos82 : Erdos82.ErdosQuestion
+'Erdos82.erdos82' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.erdos82_explicit (C : ℝ) :
+  0 < C → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (G : SimpleGraph (Fin n)), ∃ k, C * Real.log ↑n ≤ ↑k ∧ Erdos82.HasOrder G k
+'Erdos82.erdos82_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.sharp_explicit :
+  ∃ h, 1 ≤ h ∧ ∀ᶠ (t : ℕ) in Filter.atTop, Real.log ↑(Erdos82.Nt t) ≤ ↑t / Erdos82.iterLog h ↑t + 1 / ↑t
+'Erdos82.sharp_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.regular_induced_subgraph (C : ℝ) :
+  0 < C →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (G : SimpleGraph (Fin n)),
+        ∃ S d, C * Real.log ↑n ≤ ↑S.card ∧ ∀ (v : ↥S), (SimpleGraph.induce (↑S) G).degree v = d
+'Erdos82.regular_induced_subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.fibre_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.column_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.root_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.root_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.fibre_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.constant_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.biasCost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.difference_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.above_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.character_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.moment_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.rectangle_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.character_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.exact_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.cmean_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.cmean_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.moment_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Dual.moment_to_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.coset_from_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.dyadic_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.quotient_from_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Dual.duality_lemma {X : Type} [Fintype X] [AddCommGroup X] {Q : ℕ} {c d : ℝ} (hq : 3 ≤ Q)
+  (ht : ∀ (x : X), Q • x = 0) (μ : Erdos82.Cut.Law X) (ν : Erdos82.Cut.Law (AddChar X ℂ)) (hc : 0 < c)
+  (hb : c ≤ ‖∑ x, ↑(μ.wt x) * ∑ ψ, ↑(ν.wt ψ) * ψ x‖) (hx : d = Real.log ↑(Nat.card X))
+  (hd : 16 * Erdos82.Rows.Dual.biasCost c ≤ Real.log d) :
+  have K := Erdos82.Rows.Dual.rectangleConstant (Erdos82.Rows.torsionCost Q) Q;
+  ∃ B D z,
+    Real.exp (-K * (d / Real.log d)) ≤ ∑ x ∈ B, μ.wt x ∧
+      Real.exp (-K * (d / Real.log d)) ≤ ∑ ψ ∈ D, ν.wt ψ ∧ ∀ x ∈ B, ∀ ψ ∈ D, ψ x = z
+'Erdos82.Rows.Dual.duality_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.quotient_lemma {X : Type} [Fintype X] [AddCommGroup X] {Q k : ℕ} {B : ℝ} (hq : 2 ≤ Q)
+  (ht : ∀ (x : X), Q • x = 0) (μ : Erdos82.Cut.Law X) (hk : 8 ≤ k) (hb : 0 ≤ B)
+  (hm : Real.exp (-B) ≤ Erdos82.Rows.Dual.moment μ (2 ^ k)) :
+  ∃ H z,
+    Real.log ↑(Nat.card ↥H) ≤ 1000000 * Erdos82.Rows.torsionCost Q * (B + 1) ∧
+      Real.exp (-(6400000000 * Erdos82.Rows.torsionCost Q ^ 2 * (B / ↑k ^ 2 + 1))) ≤
+        Erdos82.Rows.probability μ fun x => x - z ∈ H
+'Erdos82.Rows.quotient_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.spread_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.spread_from_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Spread.generated_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.digit_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.shrink_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Prediction.of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrixRows_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrixRows_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.projection_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrix_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.errors_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrixRows_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.penalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.exact_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.predict_lemma {V : Type} [Fintype V] {G : SimpleGraph V} {U : Finset V} {L δ l : ℝ} {Q : ℕ}
+  {B D : Finset V} (hq : 3 ≤ Q) (hm : Erdos82.Exposure.Mixed G U (Erdos82.Exposure.cutoff U.card δ) (4 * l))
+  (hd : 0 < δ) (hd' : δ ≤ 1) (hl : 0 < l) (hu : l ≤ 1 / 40) (hL : 0 < L)
+  (hn : Erdos82.Rows.projectStart Q (Erdos82.Rows.torsionCost Q) L δ l ≤ U.card) (hB : B ⊆ U)
+  (hb : Real.exp ((1 - δ / 8) * Real.log ↑U.card) ≤ ↑B.card) (hD : D ⊆ U)
+  (he : Real.exp ((1 - δ / 8) * Real.log ↑U.card) ≤ ↑D.card) (H : V → V → ZMod Q)
+  (hh : Real.log ↑(Nat.card ↥(Erdos82.Rows.matrixRows H B D)) ≤ L * Real.log ↑U.card) :
+  l / 8 * (↑B.card * ↑D.card) ≤ ∑ x ∈ B, ∑ y ∈ D, if H x y = Erdos82.Rows.digit G Q x y then 0 else 1
+'Erdos82.Rows.predict_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.projection_lemma {V : Type} [Fintype V] {G : SimpleGraph V} {U : Finset V} {A δ l : ℝ} {Q r : ℕ} {D : ℝ}
+  (hq : 3 ≤ Q) (hm : Erdos82.Exposure.Mixed G U (Erdos82.Exposure.cutoff U.card δ) (4 * l)) (hd : 0 < δ) (hd' : δ ≤ 1)
+  (hl : 0 < l) (hu : l ≤ 1 / 40) (hD : 1 ≤ D) (hA : Erdos82.Rows.coefficient Q D (l / 8) (δ / 128) ≤ A)
+  (hn : Erdos82.Rows.projectStart Q (Erdos82.Rows.torsionCost Q) D δ l ≤ U.card) (hr : r = ⌈A * Real.log ↑U.card⌉₊)
+  (B : Finset V) (hb : B ⊆ U) (hbs : Real.exp ((1 - δ / 128) * Real.log ↑U.card) ≤ ↑B.card) (hb' : 0 < B.card) :
+  (Erdos82.Rows.probability (Erdos82.Rows.draws hb' r) fun R =>
+      ∃ W ⊆ U,
+        Real.exp ((1 - δ / 128) * Real.log ↑U.card) ≤ ↑W.card ∧
+          Real.log ↑(Nat.card ↥(Erdos82.Rows.columnGroup (Erdos82.Rows.column G Q R) W)) ≤ D * Real.log ↑U.card) ≤
+    Real.exp (-(δ / 8 / 4 - δ / 128) * ↑r * Real.log ↑U.card)
+'Erdos82.Rows.projection_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.matrixRows_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Prediction.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Batch.entry_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Batch.matrix_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Batch.Rich.mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Batch.Rich.box_subset_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.valid_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.matrix_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.matrixOf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.matrix_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.row_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.row_hull_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.cube_of_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.matrix_hull_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.criticalMass_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.criticalMass_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.criticalMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.criticalProduct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.critical_setting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.critical_matrix_setting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.stable_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Stable.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Stable.row_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Stable.matrix_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.risk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Hulls.row_cube_bound {V : Type} [Fintype V] {G : SimpleGraph V} {U : Finset V} {b B : ℕ} {l τ δ ζ : ℝ}
+  {μ : Erdos82.Cut.Law (Fin b → V)} (hb : b ≤ B) (hd : 0 < δ) (hd' : δ ≤ 1) (ht : 0 < τ) (hz : ζ ≤ δ * τ / 10000)
+  (hl : 0 < l) (hl' : l ≤ 1) (hG : Erdos82.Exposure.NeighbourControl G U δ l)
+  (hn : Erdos82.Rows.Hulls.minimumLog B l δ ζ ≤ Real.log ↑U.card) (h : Erdos82.Rows.Groups.Spread μ U.card (4 * ζ))
+  (hu : Erdos82.Rows.On U μ.wt) :
+  ↑{v ∈ U | ¬Erdos82.Rows.Hulls.RowCube G μ (Erdos82.Rows.Hulls.criticalMass B l) (τ / 4) v}.card ≤
+    Real.exp ((1 - δ / 4) * Real.log ↑U.card)
+'Erdos82.Rows.Hulls.row_cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Hulls.matrix_cube_bound {V : Type} [Fintype V] {G : SimpleGraph V} {U : Finset V} {a b B : ℕ} {l τ δ ζ : ℝ}
+  {μ : Erdos82.Cut.Law (Fin b → V)} (ha : a ≤ B) (hb : b ≤ B) (hd : 0 < δ) (hd' : δ ≤ 1) (ht : 0 < τ) (hz₀ : 0 < ζ)
+  (hz : ζ ≤ δ * τ / 10000) (hl : 0 < l) (hl' : l ≤ 1) (hG : Erdos82.Exposure.NeighbourControl G U δ l)
+  (hn : Erdos82.Rows.Hulls.minimumLog B l δ ζ ≤ Real.log ↑U.card) (ν : Erdos82.Cut.Law (Fin a → V))
+  (h : Erdos82.Rows.Groups.Spread μ U.card (2 * ζ)) (hu : Erdos82.Rows.On U μ.wt)
+  (h' : Erdos82.Rows.Groups.Spread ν U.card (2 * ζ)) (hu' : Erdos82.Rows.On U ν.wt) :
+  (Erdos82.Rows.probability ν fun x =>
+      ¬Erdos82.Rows.Hulls.MatrixCube G μ (Erdos82.Rows.Hulls.criticalProduct B l) τ x) ≤
+    Erdos82.Rows.Hulls.permCost B * 2 ^ B * 2 ^ B * Real.exp (-(δ / 8) * Real.log ↑U.card)
+'Erdos82.Rows.Hulls.matrix_cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.forbidden_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.keep_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.start_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.Clear.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.tracks_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Feedback.profile_avoiding {H V : Type} [Fintype H] [DecidableEq H] [Fintype V] {tail B : ℕ} {b : H → ℕ}
+  (F : (g : H) → Finset (Fin (b g))) (d : H ≃ Fin (Fintype.card H))
+  (a : ↥(Erdos82.Feedback.frozen F tail) ≃ Fin (Erdos82.Feedback.frozen F tail).card) (G : SimpleGraph V)
+  (x₀ : Erdos82.Feedback.Index b tail → V) (ν : (g : H) → Erdos82.Cut.Law (Fin (Erdos82.Rows.Groups.width (F g)) → V))
+  {σ τ ε : ℝ} (Z : Finset V) {K δ l ξ κ : ℝ} {U : Finset V} (hfree : ∀ i ∈ Erdos82.Feedback.frozen F tail, x₀ i ∉ Z)
+  (hinj : Set.InjOn x₀ ↑(Erdos82.Feedback.frozen F tail)) (ht : Erdos82.Feedback.FrozenTests F a G x₀ ν σ (2 * τ))
+  (hw : ∀ (k : H), 0 < Erdos82.Rows.Groups.width (F k) ∧ Erdos82.Rows.Groups.width (F k) ≤ B)
+  (hq : Fintype.card H ≤ Fintype.card (Erdos82.Feedback.Index b tail))
+  (c : Erdos82.Rows.Hulls.Profile G U (Fintype.card (Erdos82.Feedback.Index b tail)) B δ l τ ξ κ σ)
+  (hu : ∀ (g : H), Erdos82.Rows.On U (ν g).wt) (hs : ∀ (g : H), Erdos82.Rows.Groups.Spread (ν g) U.card ξ)
+  (hi : ∀ (g : H) (Y : Fin (Erdos82.Rows.Groups.width (F g)) → V), 0 < (ν g).wt Y → Function.Injective Y) (hb : 0 < B)
+  (hτ : 0 ≤ τ) (hτε : 2 * τ < ε) (he : ε ≤ 1) (hs' : σ ≤ 1 / 2) (hz : ↑Z.card ≤ K * Real.log ↑U.card)
+  (hn : 4 * (K * ↑B) / (1 / 4) ^ 2 ≤ Real.log ↑U.card) (hx : ξ ≤ 1 / 4) :
+  Erdos82.Feedback.ClearTracks F G x₀ ν Z ε (Erdos82.Batch.limit B (2 * τ) ε)
+'Erdos82.Feedback.profile_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Feedback.choose_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Feedback.feedback_avoiding {H I Ω V M : Type} [Fintype H] [DecidableEq H] [DecidableEq I] [Fintype Ω]
+  {tail B : ℕ} {b : H → ℕ} (μ : Erdos82.Cut.Law Ω) (v : Ω → V) (mark : Ω → M) (G : SimpleGraph V) (X : I → V)
+  (A : Finset I) (L : V → Prop) (x : (g : H) → Fin (b g) → Ω) (t : Fin tail → Ω) (J : H → Finset I)
+  (F : (g : H) → Finset (Fin (b g))) (p : Erdos82.Rows.Groups.Plans J b) (d : (g : H) → Fin (b g) → Fin (A.card + 1))
+  [Fintype V] (ν : (g : H) → Erdos82.Cut.Law (Fin (Erdos82.Rows.Groups.width (F g)) → V)) {ε π C τ : ℝ}
+  (y : Erdos82.Feedback.Index b tail → ℕ) (a : ℕ) {W D : Finset V} (e : ↥D ≃ ↥A) (he : ∀ (i : ↥D), X ↑(e i) = ↑i)
+  (h : Erdos82.Feedback.ClearTracks F G (v ∘ Erdos82.Feedback.joined x t) ν W ε C)
+  (hR : Erdos82.Feedback.Room F tail B ε π) (ht : ∀ (i : Fin tail), L (v (t i)) ∧ 0 < μ.wt (t i))
+  (hν :
+    ∀ (g : H) (Y : Fin (Erdos82.Rows.Groups.width (F g)) → V),
+      0 < (ν g).wt Y → Erdos82.Rows.Groups.Realizes μ v mark G X A L (x g) (J g) (F g) (p g) (d g) Y)
+  (hp : τ ≤ ε / 200)
+  (hL :
+    ∀ (z : V),
+      L z →
+        |↑(Erdos82.Rows.Groups.column G X A z) - π * ↑A.card| ≤
+          ε / 200 * ↑(Fintype.card (Erdos82.Feedback.Index b tail)))
+  (hy :
+    ∀ (j : Erdos82.Feedback.Index b tail),
+      |↑(y j) - π * ↑A.card - ↑a - π * (↑(Fintype.card (Erdos82.Feedback.Index b tail)) - 1)| ≤
+        τ * ↑(Fintype.card (Erdos82.Feedback.Index b tail)))
+  (w : I → ℤ) (hr : ∀ i ∈ A, Erdos82.Rows.Groups.after v G X x t J F p i = w i) :
+  ∃ z,
+    (∀ (i : Erdos82.Feedback.Index b tail), z i ∉ W) ∧
+      Function.Injective z ∧
+        (∀ (j : Erdos82.Feedback.Index b tail),
+            ∃ u, 0 < μ.wt u ∧ mark u = mark (Erdos82.Feedback.joined x t j) ∧ v u = z j) ∧
+          (∀ i ∈ A, ∑ j, Erdos82.Assembly.adjacency G (X i) (z j) = w i) ∧
+            ∀ (i : Erdos82.Feedback.Index b tail),
+              |↑(y i) - Erdos82.intoCount G D (z i) - ↑a - ∑ j, Erdos82.Assembly.adjacency G (z i) (z j)| ≤
+                ⌈C + 2 * ↑B + 3⌉
+'Erdos82.Feedback.feedback_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Hulls.clean_avoiding {V I : Type} [Fintype V] [Fintype I] {Ω M H T : Type} [Fintype Ω] [Fintype M]
+  [DecidableEq I] [Fintype H] [DecidableEq H] {B tail : ℕ} {l δ τ ξ σ κ D₀ ε : ℝ} {U : Finset V} {b : H → ℕ}
+  (μ : Erdos82.Cut.Law Ω) (v : Ω → V) (mark : Ω → M) (G : SimpleGraph V) (R : Erdos82.Rows.Groups.Survey I V T)
+  (X : I → V) (A : Finset I) (L : V → Prop) (z : Erdos82.Feedback.Index b tail → Ω) (F : (g : H) → Finset (Fin (b g)))
+  (W : Finset V) {K : ℝ} (hfree : ∀ i ∈ Erdos82.Feedback.frozen F tail, v (z i) ∉ W)
+  (hh : Set.InjOn (v ∘ z) ↑(Erdos82.Feedback.frozen F tail)) (hs : ∀ (y : Ω), 0 < μ.wt y → v y ∈ U)
+  (hu : ∀ (j : Erdos82.Feedback.Index b tail), v (z j) ∈ U)
+  (hn : (Erdos82.Feedback.frozen F tail).card ≤ Fintype.card (Erdos82.Feedback.Index b tail) / 4)
+  (hc : Erdos82.Rows.Hulls.Clean μ v mark G R X A L z U D₀ ξ σ (2 * τ))
+  (hw : ∀ (g : H), 0 < Erdos82.Rows.Groups.width (F g) ∧ Erdos82.Rows.Groups.width (F g) ≤ B)
+  (hq : Fintype.card H ≤ Fintype.card (Erdos82.Feedback.Index b tail))
+  (c : Erdos82.Rows.Hulls.Profile G U (Fintype.card (Erdos82.Feedback.Index b tail)) B δ l τ ξ κ σ) (hb : 0 < B)
+  (ht : 0 ≤ τ) (he : 2 * τ < ε) (he' : ε ≤ 1) (hs' : σ ≤ 1 / 2) (hz : ↑W.card ≤ K * Real.log ↑U.card)
+  (hlog : 4 * (K * ↑B) / (1 / 4) ^ 2 ≤ Real.log ↑U.card) (hx : ξ ≤ 1 / 4) (D : (g : H) → Finset (Fin (b g) → Ω))
+  (hp : ∀ (g : H), 0 < Erdos82.Rows.Groups.weight (Erdos82.Rows.Groups.original μ (Fin (b g))) (D g))
+  (hm :
+    ∀ (g : H),
+      { frozen := F g, event := D g } ∈
+        Erdos82.Rows.Groups.candidates μ v mark G R X A L (Erdos82.Rows.Groups.block z g) U.card D₀ ξ)
+  (hy :
+    ∀ (g : H),
+      Erdos82.Rows.Groups.Spread
+        (Erdos82.Rows.Groups.conditional (Erdos82.Rows.Groups.original μ (Fin (b g))) ⋯
+          (Erdos82.Rows.Groups.free (F g) v))
+        U.card ξ) :
+  Erdos82.Feedback.ClearTracks F G
+    (v ∘ Erdos82.Feedback.joined (Erdos82.Rows.Groups.block z) (Erdos82.Rows.Groups.rest z))
+    (fun g =>
+      Erdos82.Rows.Groups.conditional (Erdos82.Rows.Groups.original μ (Fin (b g))) ⋯ (Erdos82.Rows.Groups.free (F g) v))
+    W ε (Erdos82.Batch.limit B (2 * τ) ε)
+'Erdos82.Rows.Hulls.clean_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Menus.danger_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Menus.danger_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Menus.clean_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.Menus.clean_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Hulls.Menus.feedback_theorem {V Ω H : Type} [Fintype V] [Fintype H] [DecidableEq H] {B tail s N : ℕ}
+  {l δ τ ξ σ κ χ r ε : ℝ} {U : Finset V} {b : H → ℕ} (v : Ω → V) (G : SimpleGraph V)
+  (L : (g : H) → (Fin (b g) → Ω) → Finset (Erdos82.Rows.Groups.TupleLaws V)) {K e : ℝ} [Fintype Ω] {J C : Type}
+  [AddCommGroup C] [Fintype C] (P : Erdos82.Condition.Model Ω J C) (ι : Erdos82.Feedback.Index b tail ≃ Fin s ⊕ Fin s)
+  (hs : Erdos82.Condition.GoodScale P.collision N s ε) (hb : ∀ (g : H), b g ≤ B) (hB : 0 < B) (hlen : 4 * (B + 1) ≤ s)
+  (hq : Fintype.card H ≤ Fintype.card (Erdos82.Feedback.Index b tail))
+  (ha : ∀ (y : V), (Erdos82.Rows.probability P.law fun x => v x = y) ≤ r) (hr : 0 ≤ r)
+  (hl : ∀ (g : H) (t : Fin (b g) → Ω), ↑(L g t).card ≤ Real.exp (χ * Real.log ↑U.card))
+  (c : Erdos82.Rows.Hulls.Profile G U (Fintype.card (Erdos82.Feedback.Index b tail)) B δ l τ ξ κ σ) (ht : 0 ≤ τ)
+  (he : 2 * τ < e) (he' : e ≤ 1) (hs' : σ ≤ 1 / 2) (hlog : 4 * (K * ↑B) / (1 / 4) ^ 2 ≤ Real.log ↑U.card)
+  (hx : ξ ≤ 1 / 4) :
+  (Erdos82.Rows.probability (P.conditioned ⋯) fun y =>
+      ¬Erdos82.Rows.Hulls.Menus.Success v G L (Erdos82.Rows.Groups.paired ι y) U B ξ e K
+          (Erdos82.Batch.limit B (2 * τ) e)) ≤
+    Erdos82.Rows.Hulls.totalCost U.card (Fintype.card (Erdos82.Feedback.Index b tail)) B N δ χ r ε
+'Erdos82.Rows.Hulls.Menus.feedback_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.frozen_cost_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos82.Rows.Hulls.profile_for_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos82.Rows.Hulls.Menus.feedback_explicit {V Ω H : Type} [Fintype V] [Fintype Ω] [Fintype H] [DecidableEq H]
+  {B tail s N : ℕ} {l δ τ ξ χ ε : ℝ} {U : Finset V} {b : H → ℕ} (v : Ω → V) (G : SimpleGraph V)
+  (L : (g : H) → (Fin (b g) → Ω) → Finset (Erdos82.Rows.Groups.TupleLaws V)) {K e : ℝ} {J C : Type} [AddCommGroup C]
+  [Fintype C] (P : Erdos82.Condition.Model Ω J C) (ι : Erdos82.Feedback.Index b tail ≃ Fin s ⊕ Fin s)
+  (hs : Erdos82.Condition.GoodScale P.collision N s ε) (hb : ∀ (g : H), b g ≤ B) (hB : 0 < B) (hlen : 4 * (B + 1) ≤ s)
+  (hq : Fintype.card H ≤ Fintype.card (Erdos82.Feedback.Index b tail))
+  (ha : ∀ (y : V), (Erdos82.Rows.probability P.law fun x => v x = y) ≤ 2 * ↑U.card ^ (δ / 100 - 1))
+  (hlist : ∀ (g : H) (t : Fin (b g) → Ω), ↑(L g t).card ≤ Real.exp (χ * Real.log ↑U.card)) (hd : 0 < δ) (hd' : δ ≤ 1)
+  (hx : 0 < ξ) (hx' : ξ ≤ δ * τ / 32) (ht : 0 < τ) (he : 2 * τ < e) (he' : e ≤ 1) (hl : 0 < l) (hl' : l ≤ 1)
+  (hG : Erdos82.Exposure.NeighbourControl G U δ l)
+  (hsize : ↑(Fintype.card (Erdos82.Feedback.Index b tail)) ≤ Erdos82.Rows.Hulls.ratio B l δ ξ * Real.log ↑U.card)
+  (hn : Erdos82.Rows.Hulls.minimumLog B l δ ξ ≤ Real.log ↑U.card) (hlog : 4 * (K * ↑B) / (1 / 4) ^ 2 ≤ Real.log ↑U.card)
+  (hc : χ ≤ δ / 64) (hα : ε * ↑N ≤ δ / 64 * Real.log ↑U.card)
+  (hscale : ↑(Fintype.card (Erdos82.Feedback.Index b tail)) * (↑B + 1) ≤ δ / 64 * Real.log ↑U.card)
+  (hlarge : 4 / (δ / 64) ^ 2 ≤ Real.log ↑U.card) :
+  (Erdos82.Rows.probability (P.conditioned ⋯) fun y =>
+      ¬Erdos82.Rows.Hulls.Menus.Success v G L (Erdos82.Rows.Groups.paired ι y) U B ξ e K
+          (Erdos82.Batch.limit B (2 * τ) e)) ≤
+    Real.exp (-(δ / 8) * Real.log ↑U.card)
+'Erdos82.Rows.Hulls.Menus.feedback_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0

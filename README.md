@@ -1,10 +1,16 @@
 # Regular induced subgraphs of prescribed order
 
-**Yongchun Lu and Liying Kang** · [LaTeX source](./regular-induced.tex)
+**Yongchun Lu and Liying Kang** · [LaTeX source](./regular-induced.tex) · [Lean 4 formalization](./lean/)
 
 Erdős, Fajtlowicz and Staton conjectured that every $n$-vertex graph contains a regular induced subgraph of superlogarithmic order. Howe, Huffman, Kohlmeyer and Kruer [reported a Lean proof](https://jenwin.io/#e82) of this conjecture.
 
 We prove a stronger statement in which **the order can be prescribed**.
+
+## Lean 4 formalization
+
+The [Lean 4 project](./lean/) formalizes the main results of this paper. Start with [`Erdos82PFR.lean`](./lean/Erdos82PFR.lean#L126-L137) for the statements of Theorems 1.1, 1.2 and 1.4 and Corollary 1.3. The [manuscript guide](./lean/MANUSCRIPT.md) matches the paper’s numbered results to Lean declarations.
+
+To reproduce the checks, run the [build commands](./lean/README.md#reproducing-the-checks) from the `lean/` directory. The project includes the [base verification log](./lean/verification.txt) and the [final verification log](./lean/verification-PFR.txt).
 
 ## Which orders are guaranteed?
 
