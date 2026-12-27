@@ -61,9 +61,9 @@ Liying Kang\thanks{\scriptsize\raggedright Corresponding author.  Department of 
 \maketitle
 
 \begin{abstract}
-Erd\H{o}s, Fajtlowicz and Staton conjectured that every $n$-vertex graph contains a regular induced subgraph of superlogarithmic order. We prove a stronger form of this conjecture in which the order can be prescribed. Every sufficiently large $n$-vertex graph contains regular induced subgraphs of \emph{all} orders up to $c\log n\,\log^{\circ h}(\log n)$, where $c>0$ and $h\ge1$ are absolute constants and $\log^{\circ h}$ denotes the $h$-fold iterated logarithm.
+Erd\H{o}s, Fajtlowicz and Staton conjectured that every $n$-vertex graph contains a regular induced subgraph of superlogarithmic order. We prove a stronger form of this conjecture, in which the order can be prescribed. Namely, every sufficiently large $n$-vertex graph contains regular induced subgraphs of \emph{all} orders up to $c\log n\,\log^{\circ h}(\log n)$, where $c>0$ and $h\ge1$ are absolute constants and $\log^{\circ h}$ denotes the $h$-fold iterated logarithm.
 
-The proof also gives a result on the degree sequences of induced subgraphs of Ramsey graphs. Pr\"omel and R\"odl [\emph{J. Combin. Theory Ser.~A} \textbf{88} (1999), 379--384] proved that every $n$-vertex graph $G$ with no clique or independent set of order $C\log n$ contains every graph of order at most $c(C)\log n$ as an induced subgraph. This cannot hold for orders larger than $C\log n$. We show that, for every sufficiently large $t\le A\log n$, where $A$ is an arbitrary constant, the induced subgraphs of $G$ of order $t$ still have all degree sequences in a certain range. More precisely, for every $\eta>0$, there is an interval of length proportional to $t$ such that every sequence of $t$ integers from this interval with even sum is the degree sequence of at least $\exp(-\eta t^2)\binom nt$ induced subgraphs of $G$. Among these subgraphs, there are $\exp(\Omega(t^2))$ at pairwise edit distance $\Omega(t^2)$. In particular, for $\Omega(t)$ values of $d$, the graph $G$ contains $\exp(\Omega(t^2))$ pairwise non-isomorphic $d$-regular induced subgraphs of order $t$. The same interval and the same bounds remain valid after the deletion of any small proportion of the vertices.
+Our method also yields a result on the degree sequences of induced subgraphs of Ramsey graphs. Pr\"omel and R\"odl [\emph{J. Combin. Theory Ser.~A} \textbf{88} (1999), 379--384] proved that every $n$-vertex graph $G$ with no clique or independent set of order $C\log n$ contains every graph of order at most $c(C)\log n$ as an induced subgraph. This is no longer true for orders larger than $C\log n$. Nevertheless, we show that, for an arbitrary constant $A$ and every sufficiently large $t\le A\log n$, all degree sequences in a certain range still occur among the induced subgraphs of $G$ of order $t$. More precisely, for every $\eta>0$, there is an interval of length proportional to $t$ with the following property. Every sequence of $t$ integers from this interval with even sum is the degree sequence of at least $\exp(-\eta t^2)\binom nt$ induced subgraphs of $G$. Moreover, one can choose $\exp(\Omega(t^2))$ of these subgraphs so that any two of them are at edit distance $\Omega(t^2)$. In particular, for every even $d$ in this interval, the graph $G$ contains $\exp(\Omega(t^2))$ pairwise non-isomorphic $d$-regular induced subgraphs of order $t$. The same interval and the same bounds remain valid when any small proportion of the vertices of $G$ is deleted.
 \end{abstract}
 \vspace{-1.6em}
 \begin{quotation}
@@ -331,20 +331,11 @@ Moreover, for every $D\subseteq U$ with $|D|\ge N^{1-\delta_0/2}$, all but at mo
 \end{lemma}
 
 \begin{proof}
-For non-empty $T\subseteq V(G)$, let $f(T)=\alpha(T)\omega(T)$. Writing $\alpha=\alpha(T)$ and $\omega=\omega(T)$, the classical upper bound on Ramsey numbers and the inequality $\log(1+x)\le x^{1/2}$ give
-\begin{equation}\label{eq:ramprod}
- |T|\le\binom{\alpha+\omega}{\alpha}\le \exp\big(2(\alpha\omega)^{1/2}\big),
- \qquad f(T)\ge(\log|T|)^2/4.
+We apply the richness lemma of Kwan, Sah, Sauermann and Sawhney~\cite[Definition~4.3 and Lemma~4.4]{ksss} with $\alpha=1/2$ and $m=n^{15/16}$. For some $0<\rho<1$ depending only on $C$, this gives a set $U$ of size $N\ge m$ such that, for every $W\subseteq U$ with $|W|\ge(m/n)^\rho N$, all but at most $N^{1/2}$ vertices $v\in U$ satisfy
+\begin{equation}\label{eq:rich-neighbours}
+               \rho|W|\le d_W(v)\le(1-\rho)|W|.
 \end{equation}
-We show that a violation of \eqref{eq:mixed} inside a set $T$ allows us to pass to a large subset of $T$ on which $f$ is at most half as large. By \eqref{eq:ramprod}, this cannot happen too often.
-
-Let $k=\lceil C\log n\rceil$ and let $0<\delta,\eta<1/10$, where $\eta$ is sufficiently small in terms of $\delta$ and $C$. Suppose that $T$ has size $s\ge n^{1/2}$ and contains disjoint sets $D,E$ of size at least $s^{1-\delta}$ with $d(D,E)<\eta$. Draw $b=\lceil3k/\delta\rceil$ independent uniform points of $E$ and let $D_0$ be their common non-neighbourhood in $D$. By convexity, the expected size of $D_0$ is at least $|D|(1-\eta)^b\ge s^{1-2\delta}$, where the last inequality holds by the choice of $\eta$. Call a subset of $D$ of size between $1$ and $k$ \emph{bad} if it has fewer than $|E|s^{-\delta}$ common non-neighbours in $E$. The expected number of bad subsets of $D_0$ is at most $ks^{k-\delta b}=o(1)$. Fix an outcome for which $|D_0|$ minus the number of bad subsets of $D_0$ is at least its expectation, and delete a vertex from each bad subset. This gives a set $D'\subseteq D$ of size at least $s^{1-2\delta}/2$ that contains no bad set.
-
-Since $G$ is $C$-Ramsey, a maximum independent set of $G[D']$ has at most $k$ vertices. Its common non-neighbourhood $E'$ in $E$ therefore has size at least $|E|s^{-\delta}\ge s^{1-2\delta}$. By the choice of $E'$, we have $\alpha(T)\ge\alpha(D')+\alpha(E')$, and $\omega(T)\ge\max\{\omega(D'),\omega(E')\}$. Hence $f(T)\ge f(D')+f(E')$, so $f$ is at most $f(T)/2$ on one of the sets $D'$ and $E'$. The same reasoning applies to a pair of density above $1-\eta$, by passing to the complement of $G$. Thus, whenever $T$ contains such a pair $D,E$ of either kind, we can pass to a subset of $T$ of size at least $s^{1-2\delta}/2$ on which $f$ is at most $f(T)/2$.
-
-Choose an integer $j$ with $2^{-j}C^2<1/16$ and then $\delta$ with $(1-2\delta)^j>1/2$. Start with $T=V(G)$, for which $f(T)<(C\log n)^2$, and apply the preceding step as long as it is possible. After $i\le j$ steps, the current set has size at least $2^{-i}n^{(1-2\delta)^i}\ge n^{1/2}$ if $n$ is large. If $j$ steps were possible, the final set $T$ would satisfy $f(T)<2^{-j}(C\log n)^2<(\log n)^2/16\le(\log|T|)^2/4$, contrary to \eqref{eq:ramprod}. Hence the process stops after fewer than $j$ steps, at a set $U$ of size $N\ge n^{1/2}$ that satisfies \eqref{eq:mixed} with $\delta_0=\delta$ and $\lambda=\eta/4$.
-
-For the last assertion, suppose that more than $2\lceil N^{1-\delta_0}\rceil$ vertices fail. Then there is a set $E$ of $\lceil N^{1-\delta_0}\rceil$ vertices that fail in the same way, say each $v\in E$ has fewer than $\lambda|D|$ neighbours in $D\setminus\{v\}$. Since $|E|=o(|D|)$, the density between $E$ and $D\setminus E$ is less than $2\lambda$, contrary to \eqref{eq:mixed}. The case of non-neighbours is the same.
+Set $\delta_0=\lambda=\rho/64$. Since $N^{1-\delta_0}\ge n^{-\rho/16}N$, we may take $W=E$ in \eqref{eq:rich-neighbours} for the sets in \eqref{eq:mixed}. At most a proportion $N^{-1/2+\delta_0}$ of $D$ is exceptional, so both densities are at least $\rho/2$. Taking $W=D$ gives the last assertion, as omitting $v$ costs at most one non-neighbour.
 \end{proof}
 
 In applications of Lemma~\ref{lem:host}, we use $U,N,\delta_0,\lambda$ as above and take $\eps=\lambda/10$.
@@ -380,32 +371,19 @@ The second result is the bounded torsion case of Marton's conjecture. We state o
 Let $P\ge2$ be an integer and let $G$ be an abelian group with $Pg=0$ for every $g\in G$. If $A\subseteq G$ is finite and non-empty and $|A+A|\le K|A|$, then $A$ is covered by at most $(2K)^{O(P^3)}$ cosets of a subgroup of order at most $|A|$. The implied constant is absolute.
 \end{theorem}
 
-The \emph{additive energy} of a finite subset $A$ of an abelian group is the number of quadruples $(a,b,c,d)\in A^4$ with $a-b=c-d$. The following consequence of Theorem~\ref{th:cover} will be used both for the correction matrix and for a character estimate.
+The \emph{additive energy} $E(A)$ of a finite subset $A$ of an abelian group counts the quadruples $(a,b,c,d)\in A^4$ with $a-b=c-d$. We shall use the following estimate here and in Section~\ref{s:int}. If $A\ne\varnothing$ and $E(A)\ge |A|^3/R$ with $R\ge1$, there is a set $D\subseteq A$ such that
+\begin{equation}\label{eq:energy-sums}
+ |D|\ge\tfrac34 R^{-1/2}|A|,\qquad
+ |hD|\le (C_{\mathrm{BSG}}R^4)^h|D|\quad(h=2,3),
+\end{equation}
+where $hD$ is the $h$-fold sumset and $C_{\mathrm{BSG}}$ is absolute. Indeed, Reiher and Schoen's version of the Balog--Szemer\'edi--Gowers theorem~\cite[Theorem~1.2]{rs} with $\varepsilon=1/4$ gives $D$ of the stated size with $|D-D|\le C_{\mathrm{BSG}}R^4|D|$. By Pl\"unnecke's inequality~\cite[Theorem~1.1]{petridis} applied to $-D$ and $D$, some non-empty $X\subseteq-D$ satisfies $|X+hD|\le(C_{\mathrm{BSG}}R^4)^h|X|$. This gives \eqref{eq:energy-sums}, since $X+hD$ contains a translate of $hD$.
 
 \begin{lemma}\label{lem:energy}
 Let $G$ be a finite abelian group annihilated by an integer $P\ge3$. Suppose that $A\subseteq G$ has size $n'\ge1$ and additive energy at least $(n')^3/R$, where $R\ge1$. Then there is a coset of a subgroup of order at most $n'$ whose intersection with $A$ has density at least $(2R)^{-O(P^3)}$ both in $A$ and in the coset.
 \end{lemma}
 
 \begin{proof}
-We first find a large subset $Q'$ of $A$ with a small difference set. We then pass from differences to sums and apply Theorem~\ref{th:cover}.
-
-Let $D$ be the set of elements of $G$ that have at least $n'/(2R)$ representations as a difference of two elements of $A$. Then $|D|\le2Rn'$. The differences outside $D$ contribute at most $(n')^3/(2R)$ to the additive energy. Since each difference has at most $n'$ representations, at least $(n')^2/(2R)$ ordered pairs in $A^2$ have their difference in $D$. Form a bipartite graph between two copies of $A$ by joining $a$ in the first copy to $b$ in the second whenever $a-b\in D$. Its density is at least $\rho=1/(2R)$. Let $Q$ be the neighbourhood of a uniformly random vertex of the second copy, so that $\E|Q|^2\ge\rho^2(n')^2$. Call an ordered pair of vertices of the first copy \emph{bad} if they have fewer than $\rho^2n'/100$ common neighbours. The expected number of bad pairs in $Q^2$ is at most $\rho^2(n')^2/100$. Fix $Q$ such that $|Q|^2$ minus fifty times the number of bad pairs in $Q^2$ is at least $\rho^2(n')^2/2$. Delete from $Q$ every vertex that forms a bad pair with more than $|Q|/4$ vertices of $Q$. This leaves a set $Q'$ of size at least $0.9|Q|$.
-
-For any $x,y\in Q'$, there are at least $|Q|/2$ vertices $z\in Q$ that form a bad pair with neither of them. For each such $z$, there are at least $(\rho^2n'/100)^2$ pairs $(w,w')$ of vertices of the second copy such that $w$ is adjacent to $x$ and $z$, and $w'$ is adjacent to $z$ and $y$. Along each of these walks $x,w,z,w',y$ of length four, we have
-\[
-  x-y=(x-w)-(z-w)+(z-w')-(y-w'),
-\]
-and the four differences on the right-hand side lie in $D$. For each element of $Q'-Q'$, fix one representation $x-y$ with $x,y\in Q'$. Given $x$, the four differences determine the walk. Hence
-\[
-  |Q'-Q'|\cdot\frac{|Q|}2\left(\frac{\rho^2n'}{100}\right)^2\le|D|^4,
-\]
-and therefore $|Q'-Q'|\le(2R)^{O(1)}|Q'|$.
-
-We pass from differences to sums by the argument of Petridis~\cite{petridis}. Choose a non-empty set $T\subseteq-Q'$ that minimises $K'=|T+Q'|/|T|$. Then $K'\le|Q'-Q'|/|Q'|\le(2R)^{O(1)}$. We claim that $|T+Q'+C'|\le K'|T+C'|$ for every finite set $C'$. This follows by induction on $|C'|$. When an element $c$ is added to $C'$, let $T_0$ be the set of $x\in T$ for which $x+c$ already belongs to $T+C'$. Then $T_0+Q'+c$ is contained in the old sumset $T+Q'+C'$. The number of new elements of the larger sumset is therefore at most $|T+Q'|-|T_0+Q'|\le K'(|T|-|T_0|)$, by the minimality of $K'$, and $T+C'$ gains exactly $|T|-|T_0|$ new elements. Taking $C'=Q'$ gives
-\[
-  |Q'+Q'|\le|T+Q'+Q'|\le(K')^2|T|\le(K')^2|Q'|.
-\]
-By Theorem~\ref{th:cover}, some coset of a subgroup of order at most $|Q'|$ contains at least $(2R)^{-O(P^3)}|Q'|$ elements of $Q'$. As $(2R)^{-O(1)}n'\le|Q'|\le n'$, this coset has both required properties.
+For the set $D$ in \eqref{eq:energy-sums} we have $|D+D|\le C_{\mathrm{BSG}}^2R^8|D|$. By Theorem~\ref{th:cover}, some coset of a subgroup $H$ of order at most $|D|$ contains at least $(2R)^{-O(P^3)}|D|$ elements of $D$. Both density bounds follow since $\tfrac34 R^{-1/2}n'\le |D|\le n'$.
 \end{proof}
 
 \section{\texorpdfstring{Proofs of Theorems~\ref{th:main}, \ref{th:lists} and~\ref{th:uniform}}{Proofs of the main theorems}}\label{s:deduce}
@@ -428,14 +406,7 @@ For every $C\ge1$, there are $D,c>0$ with the following property. Let $G$ be a $
 \end{lemma}
 
 \begin{proof}
-We first show that every set of at least $n^{1/2}$ vertices has density bounded away from zero and one. This is a form of the Erd\H{o}s--Szemer\'edi density estimate~\cite{es}, and we include the short proof of the version that we need. We then count the cliques and independent sets of a given order and finish with a first moment calculation.
-
-We claim that there is $\delta=\delta(C)>0$ such that, if $n$ is sufficiently large, every set of at least $n^{1/2}$ vertices of $G$ has edge density in $[\delta,1-\delta]$. Suppose that a set $S$ with $|S|\ge n^{1/2}$ has density above $1-\delta$. Remove from $S$ the vertices with more than $2\delta|S|$ non-neighbours in $S$. This leaves a set $T$ of size at least $|S|/2$. Let $K$ be a largest clique in $T$, of order $k<C\log n$. There are at most $2\delta k|S|$ non-adjacent pairs between $K$ and $T\setminus K$, and $|T\setminus K|\ge2|S|/5$ for large $n$. Hence at least half the vertices of $T\setminus K$ have at most $10\delta k$ non-neighbours in $K$. The number of possible sets of non-neighbours in $K$ of such a vertex is at most
-\[
-          \sum_{i\le10\delta k}\binom ki
-                  \le\exp\big(10\delta k\log(e/(10\delta))\big),
-\]
-which is less than $n^{1/12}$ if $\delta$ is sufficiently small. Thus at least $n^{1/3}$ vertices of $T\setminus K$ have the same set $J$ of non-neighbours in $K$. By \eqref{eq:ramprod} and the bound on the independence number, these vertices contain a clique of order at least $\log n/(36C)$, which exceeds $10\delta k$ if $\delta$ is small. Replacing $J$ in $K$ by this clique gives a clique in $T$ that is larger than $K$, a contradiction. The same argument in the complement of $G$ gives the lower bound on the density.
+If $|S|\ge n^{1/2}$, then $G[S]$ is $2C$-Ramsey since $C\log n\le2C\log|S|$. Thus every such $S$ has density in $[\delta,1-\delta]$ for some $\delta=\delta(C)>0$, by Erd\H{o}s and Szemer\'edi~\cite{es} (see also~\cite[Theorem~4.1]{ksss}).
 
 To count cliques, decrease $\delta$ if necessary so that $(1-\delta)^{C\log n}\ge n^{-1/2}$. We claim that for $s\le C\log n$ the number of cliques of order $s$ in $G$ is at most
 \begin{equation}\label{eq:cliquecount}
@@ -790,19 +761,11 @@ In the sum over additive quadruples, restrict all four entries to $A_0=\{z:\mu(z
  W_0/P_0^2\le m\le P_0^2 W_0,\qquad
                  E(A_0)\ge m^3/P_0^{12}.
 \]
-Let $D'$ be the differences with at least $m/(2P_0^{12})$ representations. The remaining differences contribute at most $m^3/(2P_0^{12})$ to the energy. We have $|D'|\le2P_0^{12}m$, and the difference graph between two copies of $A_0$ has density at least $d_0=1/(2P_0^{12})$.
-
-Call a pair of left vertices \emph{bad} if it has fewer than $d_0^3 m/1000$ common neighbours. For the left neighbourhood $U_0$ of a uniform right vertex,
+Apply \eqref{eq:energy-sums} to $A_0$ with $R=P_0^{12}$ and $h=3$. For sufficiently large $M$ this gives a set $B_0\subseteq A_0$ with
 \[
- \E\left(|U_0|-\frac{100}{d_0^2m}
-              \#\{\text{ordered bad pairs in }U_0^2\}\right)\ge0.9d_0m.
+ |B_0|\ge\tfrac34 P_0^{-6}m\ge P_0^{-13}m,\qquad
+ |B_0+B_0+B_0|\le C_{\mathrm{BSG}}^3P_0^{144}m\le P_0^{459}m .
 \]
-Take $U_0$ attaining the lower bound. It contains at most $d_0^2m|U_0|/100$ bad pairs. Discarding vertices with more than $|U_0|/4$ bad partners leaves $B_0$ of size at least $d_0m/4$. Every pair in $B_0$ has at least $|U_0|/2$ common good partners in $U_0$, yielding at least $d_0^7m^3/10^8$ walks of length four. Counting oriented differences as in Lemma~\ref{lem:energy},
-\[
- |B_0-B_0|\le \frac{10^8 |D'|^4}{d_0^7m^3}\le P_0^{140}m,\qquad
-                         |B_0|\ge P_0^{-13}m .
-\]
-The minimal expansion ratio of a non-empty subset of $-B_0$ under addition of $B_0$ is at most $P_0^{153}$. Iterating the translate argument of Lemma~\ref{lem:energy} gives $|B_0+B_0+B_0|\le P_0^{459}m$. Indeed, if $T\subseteq-B_0$ attains the minimum, each of three successive additions of $B_0$ to $T$ increases the size by a factor at most $P_0^{153}$.
 
 Each first-coordinate fibre of $B_0$ has at most $10P_0^2$ elements. The set $2\cdot B_0=\{2x:x\in B_0\}$ has first coordinate zero. Its translates by representatives of different first coordinates of $B_0$ are disjoint subsets of the triple sumset. Hence $|2\cdot B_0|\le P_0^{476}$ and $\mu(B_0)\ge P_0^{-17}$ for large $M$. The second hypothesis gives $\mu(B_0)\le P_0^{476}e^{-3\kappa M}<P_0^{-17}$, since $493\eps<3\kappa$. This is a contradiction.
 \end{proof}
@@ -1066,27 +1029,14 @@ Suppose every pair of values of two finite random variables has joint probabilit
 \end{lemma}
 
 \begin{proof}
-The conditional law dominates $\Delta$ times the unconditional input law. Thus $T$ is the sum of $\Delta$ times the averaging operator and $1-\Delta$ times another probability kernel with the same marginals. By Jensen's inequality, $\|Tv\|_2\le(1-\Delta)\|v\|_2$ for every mean-zero $v$.
+Let $T_i$ denote conditional expectation in coordinate $i$. The conditional input law dominates $\Delta$ times the input marginal $\mu_i$. Thus $T_i=\Delta\E_{\mu_i}+(1-\Delta)S_i$, where $S_i$ is a Markov operator with the same marginals. It follows that $\bigotimes_i T_i=\mathcal N_{1-\Delta}\circ(\bigotimes_i S_i)$, where $\mathcal N_\rho$ independently resamples each output coordinate from its marginal with probability $1-\rho$. By Jensen's inequality, $\bigotimes_i S_i$ is an $L^2$-contraction.
 
-For any constant $a_0$, mean-zero real function $v$ and $p\ge2$, we have
-\begin{equation}\label{eq:smoothnorm}
-                \|a_0+v\|_p^2\le a_0^2+(p-1)\|v\|_p^2 .
+Every atom of each output marginal has mass at least $\Delta$. The general hypercontractivity theorem~\cite[Chapter~10]{od} therefore gives the $L^2$ to $L^p$ bound provided $1-\Delta\le\Delta^{1/2-1/p}/\sqrt{p-1}$. For $p=2+\Delta^2/10$ this follows from
+\begin{equation}\label{eq:noise-bound}
+ \log(p-1)+(1-2/p)\log(1/\Delta)+2\log(1-\Delta)
+ \le \tfrac{\Delta^2}{10}\bigl(1+\tfrac12\log(1/\Delta)\bigr)-2\Delta<0 .
 \end{equation}
-Indeed, the second derivative of $\|a_0+sv\|_p^2$ is at most $2(p-1)\|v\|_p^2$ by H\"older's inequality, on dropping the non-positive term in the chain rule. The derivative at zero vanishes. The case $a_0=0$ follows directly. Each marginal atom is at least $\Delta$, so $\|Tv\|_p\le \Delta^{1/p-1/2}\|Tv\|_2$. Applying \eqref{eq:smoothnorm} to the output, the coefficient of the input variance is at most
-\[
-             (p-1)\Delta^{-(p-2)/p}(1-\Delta)^2\le1
-                  \qquad(p=2+\Delta^2/10),
-\]
-since the logarithm of the left-hand side is at most $(\Delta^2/10)(1+\log(1/\Delta)/2)-2\Delta<0$. Duality applied to the adjoint gives the bound from $L^{p'}$ to $L^2$.
-
-For products, suppose $T_1,T_2$ both map $L^s$ to $L^t$ with norm at most one, where $s\le t$. Acting on the variables $x,y$, respectively, they satisfy
-\[
- \|(T_1\otimes T_2)f\|_t
- \le \|T_1 f\|_{L^t_x(L^s_y)}
- \le \|T_1 f\|_{L^s_y(L^t_x)}
- \le \|f\|_s ,
-\]
-where the middle inequality is Minkowski's inequality. Induction gives the assertion for any finite product.
+Applying the same bound in the reverse direction and taking adjoints gives the $L^{p'}$ to $L^2$ bound.
 \end{proof}
 
 Let $2\le k\le n$ and let $X=(X_1,\ldots,X_k)$ be a tuple of points, with representatives $X_{ia}$. For fixed functions bounded in absolute value by one, write
@@ -2850,9 +2800,9 @@ choices of indices, patterns, strings and number of test vertices. Allow also th
 
 The main point here is that the exponent $\zeta_*$ in Lemma~\ref{lem:row} can be chosen independently of the modulus and tuple length. We start with the parameters of the set $U$ on which that argument takes place.
 
-For input $C\ge2$ in Lemma~\ref{lem:host}, take $j=\lceil\log_2(32C^2)\rceil$ and $\delta=1/(100j)$. Then $(1-2\delta)^j\ge 49/50$. Take, for instance, $\eta=\delta^2/(100C)$, $\lambda=\eta/4$ and $\delta_0=\delta$. For $s\ge n^{1/2}$ and $b=\lceil3\lceil C\log n\rceil/\delta\rceil$, we have $(1-\eta)^b\ge s^{-\delta}$ for large $n$. Iterating the loss in size gives at least $2^{-j}n^{(1-2\delta)^j}$ vertices, which exceeds $n^{15/16}$ past an elementary threshold. The discarded bad sets have expected number at most $k s^{k-\delta b}$ with $k=\lceil C\log n\rceil$. All thresholds here are elementary in $C$.
+For Lemma~\ref{lem:host}, the quantitative Erd\H{o}s--Szemer\'edi theorem~\cite{es} gives a homogeneous set of order $\Omega(\log s/(u\log(1/u)))$ in any graph of density at most $u\le1/2$ on $s\ge 1/u$ vertices. Taking $u=c_0/(1+C)^2$ for a sufficiently small absolute $c_0>0$ and applying this to the graph and its complement, we obtain the density bounds $[u,1-u]$ for every $4C$-Ramsey graph of order at least $1/u$. In the proof of~\cite[Lemma~4.4]{ksss} take $\alpha=1/2$, $m=n^{15/16}$, $K=\lceil8/u\rceil$ and $\rho=8^{-K}$. Then $4\rho+2/K<u$, $\rho K\le1/3$ and, for $n\ge\rho^{-16}$, $m/n\le\rho$ and $4^{-K}(m/n)^{\rho K}n\ge m$. The set to which the density estimate is applied has size at least $m^{1/2}\ge n^{1/4}$, so it induces a $4C$-Ramsey graph. Hence the threshold for $n$ and the reciprocals of $\delta_0$ and $\lambda$ are elementarily bounded in $C$.
 
-To bound the cost of the character estimates, recall that the exponent in Theorem~\ref{th:cover} is $O(Q^3)$ for groups annihilated by $Q$. The constants in the walk and translate arguments in Lemma~\ref{lem:energy} are absolute. Its density loss is therefore at worst $(2R)^{-C_0Q^3}$ for an absolute $C_0$. Consequently, the constants in Lemma~\ref{lem:quotient} are bounded by an absolute polynomial in $Q+1$. For instance, in the first application, the negative logarithm of the coset mass is at most $C_1(Q+1)^3(B/k+1)$, and the same bound in the quotient with $k'\ge k/3$ gives at most $C_2(Q+1)^6(B/k^2+1)$ at the second step. Increasing the absolute constant covers the orders of the two subgroups as well.
+To bound the cost of the character estimates, recall that the exponent in Theorem~\ref{th:cover} is $O(Q^3)$ for groups annihilated by $Q$. Since the constant in \eqref{eq:energy-sums} is absolute, the density bound in Lemma~\ref{lem:energy} is at least $(2R)^{-C_0Q^3}$ for an absolute $C_0$. Consequently, the constants in Lemma~\ref{lem:quotient} are bounded by an absolute polynomial in $Q+1$. For instance, in the first application, the negative logarithm of the coset mass is at most $C_1(Q+1)^3(B/k+1)$, and the same bound in the quotient with $k'\ge k/3$ gives at most $C_2(Q+1)^6(B/k^2+1)$ at the second step. Increasing the absolute constant covers the orders of the two subgroups as well.
 
 For Lemma~\ref{lem:duality}, only initial correlation $1/4$ is needed here. With $s=\lfloor(\log_2 d)/4\rfloor$, the negative logarithms of the successive thresholds are $O(2^i)$ for $i\le s$. The negative logarithm of the energy fraction at the stopping step is at most $O(d/s+2^s+\log(d+1))$. Lifting back through the difference sets costs $O(2^s+s\log(d+1)+s\log Q)$ more, as follows by summing the logarithms of their dyadic losses. Thus for $d$ above an absolute threshold, the negative logarithm of the relative rectangle size is at most
 \[
@@ -2976,7 +2926,8 @@ We have used a fixed number of compositions of elementary bounds. Sections~\ref{
 Research of Liying Kang and Yongchun Lu was supported by the National Natural Science Foundation of China (grant numbers 12331012, 12571375). Yongchun Lu was partially supported by the Young Science and Technology Talent Cultivation Program for Doctoral Students of the China Association for Science and Technology (CAST).
 
 \section*{Use of generative AI}
-Generative AI tools were used to assist in discussing proof strategies, checking proofs, and improving exposition. The authors take responsibility for all content of the manuscript.
+
+Generative AI tools were used to assist in exploring proof strategies, checking mathematical arguments, and improving the exposition of this paper. They were also used to develop and verify a Lean 4 formalization of the main results, available at \url{https://github.com/luyongchun339-shu/Erdos82-Regular-Induced-Subgraphs-Lean4}. The authors take full responsibility for the content of the manuscript.
 
 
 \begin{thebibliography}{99}
@@ -3085,6 +3036,11 @@ B. Narayanan, J. Sahasrabudhe and I. Tomon,
 \href{https://doi.org/10.1007/s00493-017-3755-0}{Ramsey graphs induce subgraphs of many different sizes},
 \emph{Combinatorica} \textbf{39} (2019), 215--237.
 
+\bibitem{od}
+R. O'Donnell,
+\href{https://arxiv.org/abs/2105.10386}{\emph{Analysis of Boolean Functions}},
+Cambridge Univ. Press, Cambridge, 2014, corrected version (2021).
+
 \bibitem{petridis}
 G. Petridis,
 \href{https://doi.org/10.1007/s00493-012-2818-5}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
@@ -3104,6 +3060,11 @@ arXiv:2604.23882 (2026).
 A.~F. Ramos, D.~B. Hulak and R.~J.~G.~B. de Queiroz,
 \href{https://hexagonmath.org/abs/2611.00677v1}{Regular induced subgraphs in bounded independent-edge arrays},
 Hexagon preprint 2611.00677v1 (2026).
+
+\bibitem{rs}
+C. Reiher and T. Schoen,
+\href{https://doi.org/10.1007/s00493-024-00092-5}{Note on the theorem of Balog, Szemer\'edi, and Gowers},
+\emph{Combinatorica} \textbf{44} (2024), 691--698.
 
 \bibitem{shelah}
 S. Shelah,

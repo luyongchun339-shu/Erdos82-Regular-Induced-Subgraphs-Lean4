@@ -1,6 +1,6 @@
 # Regular induced subgraphs of prescribed order
 
-**Yongchun Lu and Liying Kang** · [LaTeX source](./regular-induced.tex) · [Lean 4 formalization](./lean/)
+**Yongchun Lu and Liying Kang** · [PDF](./Regular%20induced%20subgraphs%20of%20prescribed%20order.pdf) · [LaTeX source](./regular-induced.tex) · [Lean 4 formalization](./lean/)
 
 Erdős, Fajtlowicz and Staton conjectured that every $n$-vertex graph contains a regular induced subgraph of superlogarithmic order. Howe, Huffman, Kohlmeyer and Kruer [reported a Lean proof](https://jenwin.io/#e82) of this conjecture.
 
@@ -8,7 +8,9 @@ We prove a stronger statement in which **the order can be prescribed**.
 
 ## Lean 4 formalization
 
-The [Lean 4 project](./lean/) formalizes the main results of this paper. Start with [`Erdos82PFR.lean`](./lean/Erdos82PFR.lean#L126-L137) for the statements of Theorems 1.1, 1.2 and 1.4 and Corollary 1.3. The [manuscript guide](./lean/MANUSCRIPT.md) matches the paper’s numbered results to Lean declarations.
+The [Lean 4 project](./lean/) formalizes the main results of the paper. The declarations for Theorems 1.1, 1.2 and 1.4 and Corollary 1.3 are collected in [`Erdos82PFR.lean`](./lean/Erdos82PFR.lean#L126-L137). The [manuscript guide](./lean/MANUSCRIPT.md) gives the PDF page, TeX lines and corresponding Lean declarations for each of the 37 numbered statements.
+
+The [proof notes](./lean/README.md#differences-from-the-manuscript) explain how the Lean development proves several auxiliary estimates that the paper obtains by citing earlier work.
 
 To reproduce the checks, run the [build commands](./lean/README.md#reproducing-the-checks) from the `lean/` directory. The project includes the [base verification log](./lean/verification.txt) and the [final verification log](./lean/verification-PFR.txt).
 
@@ -28,17 +30,18 @@ Why does prescribing the order matter? A regular graph can have gaps in the orde
 
 An $n$-vertex graph is $C$-Ramsey if every clique and every independent set has fewer than $C\log n$ vertices. Such graphs arise naturally here. For $t\le A\log n$, a clique or an independent set of order $t$ gives an immediate solution. If neither exists, the graph is $A$-Ramsey.
 
-Fix $C,A\ge 1$. Let $G$ be a sufficiently large $C$-Ramsey graph on $n$ vertices and let $t\le A\log n$ be a sufficiently large integer. By [Theorem 1.2](./regular-induced.tex#L133-L145), there is an interval $I$ of $\Omega_{C,A}(t)$ consecutive integers such that **every** sequence of $t$ integers from $I$ with even sum occurs as the degree sequence of an induced subgraph of $G$.
+Fix $C,A\ge 1$ and $0<\eta<1$. Let $G$ be a sufficiently large $C$-Ramsey graph on $n$ vertices and let $t\le A\log n$ be a sufficiently large integer. By [Theorem 1.2](./regular-induced.tex#L135-L145), there is an interval $I$ of at least $\gamma t$ consecutive integers, where $\gamma=\gamma(C,A,\eta)>0$, such that **every** sequence of $t$ integers from $I$ with even sum occurs as the degree sequence of an induced subgraph of $G$.
 
-Each such sequence has $\exp(\Omega_{C,A}(t^2))$ pairwise non-isomorphic realisations in $G$. In particular, this bound holds even when we fix **both the order and the common degree** by choosing the constant sequence $(d,\ldots,d)$ for any $d\in I$ with $td$ even.
+The same interval works after deleting any set of at most $\gamma n$ vertices. For each sequence we may also specify up to $\exp(\gamma t^2)$ graphs on $t$ vertices. At least $\exp(-\eta t^2)\binom{n}{t}$ sets of $t$ surviving vertices realise the sequence and induce a graph at edit distance at least $\gamma t^2$ from every specified graph.
+
+Fixing $\eta=1/2$ and taking the graphs already found as the forbidden family gives $\exp(\Omega_{C,A}(t^2))$ pairwise non-isomorphic realisations of each sequence in $G$. In particular, this bound holds even when we fix **both the order and the common degree** by choosing the constant sequence $(d,\ldots,d)$ for any $d\in I$ with $td$ even.
 
 ## Guide to the proof
 
-1. Start with [Figure 1 and Table 1](./regular-induced.tex#L212-L285) for an overview of the proof.
-2. [Section 3](./regular-induced.tex#L411) derives the main results from Lemma 3.1. The key step is to count realisations by applying the lemma inside smaller induced subgraphs.
-3. [Section 10](./regular-induced.tex#L2666) shows how the construction achieves the prescribed degrees on exactly $t$ vertices. On a first reading, consult Sections 4–9 as needed.
-4. [Section 11](./regular-induced.tex#L2766) gives the quantitative bounds that lead to the iterated logarithm in Theorem 1.1.
-
+1. Start with [Figure 1](./regular-induced.tex#L214-L237) and [Table 1](./regular-induced.tex#L259-L283) for an overview of the proof.
+2. [Section 3](./regular-induced.tex#L389) derives the main results from [Lemma 3.1](./regular-induced.tex#L393-L400). The key step is to count realisations by applying the lemma inside smaller induced subgraphs.
+3. [Section 10](./regular-induced.tex#L2616) shows how the construction achieves the prescribed degrees on exactly $t$ vertices. On a first reading, consult Sections 4–9 as needed.
+4. [Section 11](./regular-induced.tex#L2716) gives the quantitative bounds that lead to the iterated logarithm in Theorem 1.1.
 
 ## Further consequences of the method
 
@@ -54,7 +57,7 @@ Let $N_t$ be the least $N$ such that every $N$-vertex graph has a regular induce
 
 ### A wider range and more realisations
 
-Write $\ell_r(t)=\log^{\circ r}t$ and let $j$ be the tower height in [Lemma 3.1](./regular-induced.tex#L415-L422). The [proof of Theorem 1.4](./regular-induced.tex#L495-L508) takes $h=j+2$. Set $K=\ell_{j+1}(t)$ and fix $1/2<\beta<1$. For all sufficiently large $t$, the dichotomy in [Theorem 1.4](./regular-induced.tex#L195-L206), including its conclusion for $C$-Ramsey graphs, holds with
+Write $\ell_r(t)=\log^{\circ r}t$ and let $j$ be the tower height in [Lemma 3.1](./regular-induced.tex#L393-L400). The [proof of Theorem 1.4](./regular-induced.tex#L466-L479) takes $h=j+2$. Set $K=\ell_{j+1}(t)$ and fix $1/2<\beta<1$. For all sufficiently large $t$, the dichotomy in [Theorem 1.4](./regular-induced.tex#L195-L206), including its conclusion for $C$-Ramsey graphs, holds with
 
 $$
 n\ge \exp(t/K), \qquad M=\exp(-\beta t^2/K)\binom{n}{t}, \qquad g=1/\log t.
